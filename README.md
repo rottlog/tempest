@@ -15,7 +15,26 @@ https://www.incitti.com/Blitz/ <-- *Mark*'s Website
 - **ESC** - Quit
 - **T** - Select tube set
 
-## Run the game:
+## Building
+You'll need a few things:
+- [BlitzMax NG](https://blitzmax.org) (for bmk)
+- a C/C++ compiler (gcc or clang)
+- X11, Xxf86vm, Xrandr and OpenGL headers
+- make (any POSIX make works: gmake, bmake, pdpmake)
+
+After acquiring those just run make:
 ```
-./tempest
+make
 ```
+
+If bmk isn't in your PATH, point make to it yourself:
+```
+make BMK=/path/to/BlitzMax/bin/bmk
+```
+
+## Running
+```
+make run
+```
+or just `./tempest` in the project root.
+
