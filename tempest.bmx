@@ -12,7 +12,6 @@
 Strict
 
 Framework BRL.GLMax2D
-Import BRL.PolledInput
 Import BRL.Random
 Import BRL.FileSystem
 
