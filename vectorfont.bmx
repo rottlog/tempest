@@ -13,35 +13,6 @@ Global letters:bbdigit[128,8]
 SetUpVectorFont()
 
 
-
-'Test()
-Function Test()
-
-	Graphics 800,600,0
-
-	Local sc# = 3.0
-	Local dir = 1
-
-	While Not KeyHit(key_escape) 
-
-	Cls
-	sc = sc + .1*dir
-	If sc > 10 Or sc < 1 Then dir = -dir
-	DrawString(" !"+Chr$(30)+"#$%&'()*+,-./",400-sc*40,200-sc*15,sc)
-	DrawString("0123456789:;<=>?",400-sc*40,225-sc*10,sc)
-	DrawString("@ABCDEFGHIJKLMNO",400-sc*40,250-sc*5,sc)
-	DrawString("PQRSTUVWXYZ[\]^_",400-sc*40,275+sc*5,sc)
-	DrawString("`abcdefghijklmno",400-sc*40,300+sc*10,sc)
-	DrawString("pqrstuvwxyz{|}~~" ,400-sc*40,325+sc*15,sc)
-	Flip
-	
-	Delay 16+sc*5
-	Wend
-
-End Function
-
-
-
 Function SetUpVectorFont()
 
 	Local letterdata[] = [ ..

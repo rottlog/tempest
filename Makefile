@@ -2,7 +2,12 @@
 .POSIX:
 
 BMK = bmk
-BMKFLAGS = -r -t gui -static # drop -r for a debug build
+STATIC_BUILD ?= 1
+ifeq ($(STATIC_BUILD), 1)
+BMKFLAGS = -r -t gui -static
+else
+BMKFLAGS = -r -t gui
+endif
 
 SRC = tempest.bmx sfx.bmx transformfunctions.bmx vectorfont.bmx
 SFX = sfx/bonus.wav sfx/bullet.wav sfx/flippershot.wav \

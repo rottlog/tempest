@@ -1945,7 +1945,7 @@ Type Egg
 			Select typ
 				Case 0 'spinner
 					If theLevel.hasspikes
-						Local spinspeed# = (current_level/48.0)+Rand(2.5,4.5)
+						Local spinspeed# = (current_level/48.0)+Rand(2, 4)
 						spinner.Create( e_Index ,spinspeed)
 					Else
 						typ = -1
@@ -2114,7 +2114,7 @@ Type Baddies
 	Field e_Index  'used to traverse theLevel edgelist
 	Field baddietype = 0
 	Field dietime = 0
-	Field height#
+	Field height
 	Field hasbullets
 	Field bullettime
 	
@@ -2508,7 +2508,7 @@ Type Tanker Extends Baddies
 				ReleaseCargo(True) ' it's cargo will die too
 				zz1 = theLevel.position + theLevel.depth - height
 				TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
-				Explosion.Create(xx,yy,height)				
+				Explosion.Create(Int(xx),Int(yy),height)				
 				BADDIE_LIST.Remove(Self)
 				enemiesleft:-1
 				numtankers:-1
@@ -2544,7 +2544,7 @@ Type Tanker Extends Baddies
 				ReleaseCargo(False)
 				zz1 = theLevel.position + theLevel.depth - height
 				TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
-				Explosion.Create(xx,yy,height)	
+				Explosion.Create(Int(xx),Int(yy),height)	
 				PlaySound(tankershotsfx)			
 				BADDIE_LIST.Remove(Self)
 				enemiesleft:-1
@@ -2682,7 +2682,7 @@ Type Flipper Extends Baddies
 				Local xx#,yy#,zz1#
 				zz1 = theLevel.position + theLevel.depth - height
 				TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
-				Explosion.Create(xx,yy,height)
+				Explosion.Create(Int(xx),Int(yy),height)
 				BADDIE_LIST.Remove(Self)
 				enemiesleft:-1				
 				MainPlayer.Score = MainPlayer.Score+150
@@ -2835,7 +2835,7 @@ Type Flipper Extends Baddies
 					TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)		
 				EndIf
 				PlaySound(flippershotsfx)
-				Explosion.Create(xx,yy,height)
+				Explosion.Create(Int(xx),Int(yy),height)
 				BADDIE_LIST.Remove(Self)
 				MainPlayer.Score = MainPlayer.Score+150
 				enemiesleft:-1
@@ -2980,7 +2980,7 @@ Type Pulsar Extends Baddies
 				Local xx#,yy#,zz1#
 				zz1 = theLevel.position + theLevel.depth - height
 				TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
-				Explosion.Create(xx,yy,height)
+				Explosion.Create(Int(xx),Int(yy),height)
 				BADDIE_LIST.Remove(Self)
 				enemiesleft:-1				
 				MainPlayer.Score = MainPlayer.Score+200
@@ -3156,7 +3156,7 @@ Type Pulsar Extends Baddies
 					zz1 = theLevel.position + theLevel.depth - height
 					TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)		
 				EndIf
-				Explosion.Create(xx,yy,height)
+				Explosion.Create(Int(xx),Int(yy),height)
 				PlaySound(pulsarshotsfx)			
 				BADDIE_LIST.Remove(Self)
 				MainPlayer.Score = MainPlayer.Score+200
@@ -3284,7 +3284,7 @@ Type Fuseball Extends Baddies
 				zz1 = theLevel.position + theLevel.depth - height
 				TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
 				Local sc = Int((theLevel.depth-height)/100+1)*250
-				fusepoint.Create(xx,yy,height,sc)
+				fusepoint.Create(Int(xx),Int(yy),height,sc)
 				MainPlayer.Score = MainPlayer.Score+sc
 				BADDIE_LIST.Remove(Self)
 				enemiesleft:-1	
@@ -3381,7 +3381,7 @@ Type Fuseball Extends Baddies
 					zz1 = theLevel.position + theLevel.depth - height
 					TForm(OnEdge.xx,OnEdge.yy,zz1,xx,yy)
 					Local sc = Int((theLevel.depth-height)/100+1)*250
-					fusepoint.Create(xx,yy,height,sc)
+					fusepoint.Create(Int(xx),Int(yy),height,sc)
 					MainPlayer.Score = MainPlayer.Score+sc
 					BADDIE_LIST.Remove(Self)
 					PlaySound(fuseballshotsfx)					
@@ -3590,7 +3590,7 @@ Type Spinner Extends Baddies
 						If growth > 100
 							If Rnd(0,120) > 88
 								act = 2
-								If Rnd(0,100) > 70 Then bullets.Create(e_index,height)
+								If Rnd(0,100) > 70 Then bullets.Create(e_index,Int(height))
 							EndIf
 						EndIf
 					EndIf
@@ -3872,7 +3872,7 @@ Function GameOver()
 		
 		Cls 
 		SetColor 0,255,0
-		DrawString(s$,400-sc*20*2,250,sc*2)
+		DrawString(s$,Int(400-sc*20*2),250,sc*2)
 		
 
 		DrawString(MainPlayer.Score,10,10,6.0)
@@ -4329,7 +4329,7 @@ Function SetUp:Int()
 		EndIf
 	Else
 		For Local dep:Int = 32 To 16 Step -8
-			If GraphicsModeExists( CWidth,CHeight,dep)
+			If GraphicsModeExists(CWidth,CHeight,dep)
 				Graphics(CWidth, CHeight, dep, 60)
 				Exit
 			EndIf

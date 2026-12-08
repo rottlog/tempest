@@ -2,8 +2,8 @@ Strict
 Import BRL.Math
 
 ' run in 800X600
-Const CWidth#=800 
-Const CHeight#=600
+Const CWidth=800 
+Const CHeight=600
 
 Global K# = 65
 
