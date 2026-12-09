@@ -31,7 +31,7 @@ If bmk isn't in your PATH, point make to it yourself:
 ```
 make BMK=/path/to/BlitzMax/bin/bmk
 ```
-If you dont wan't static compiling:
+If you don't want static compiling:
 ```
 make STATIC_BUILD=0
 ```
